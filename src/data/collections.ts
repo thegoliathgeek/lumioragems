@@ -1,47 +1,64 @@
-import type { Collection } from "@/types";
+import type { Collection, Product } from "@/types";
+import { products } from "./products";
 
 /**
- * `stock` is the number of stones held for each gem type, from the vault stock
- * sheet. It is independent of how many of those stones have an individual
- * listing in `products.ts`. Curated collections carry no stock of their own.
+ * The stones in `products.ts` (photographed in public/gems/) are the only
+ * source of truth: each collection's `stock` is the number of listed stones in
+ * it, and its tile `image` is the lead photo of its cover stone (or, failing
+ * that, of its newest stone).
  */
-export const collections: Collection[] = [
+
+/** Which stone's photo fronts each collection tile, so tiles don't repeat. */
+const covers: Record<string, string> = {
+  "all-sapphires": "blue-sapphire-0-80ct",
+  "newly-listed": "pink-sapphire-1-32ct",
+  "blue-sapphires": "blue-sapphire-2-23ct",
+  "pink-sapphires": "pink-sapphire-1-32ct",
+  "white-sapphires": "white-sapphire-1-14ct-no-1",
+  "green-zircon": "green-zircon-5-59ct",
+};
+function stonesIn(slug: string): Product[] {
+  const inCollection =
+    slug === "all-sapphires" ? products.filter((p) => p.gemType === "Sapphire")
+    : slug === "newly-listed" ? products
+    : products.filter((p) => p.collections.includes(slug));
+  return [...inCollection].sort((a, b) => Date.parse(b.listedAt) - Date.parse(a.listedAt));
+}
+
+const authored: Omit<Collection, "image" | "stock">[] = [
   { slug: "all-sapphires", name: "All Sapphires", hue: "blue", group: "curated",
     tagline: "The complete collection",
-    image: "/collections/all-sapphires.jpg",
     description: "Every natural sapphire currently in the Lumiora vault, across the full spectrum of colour, cut and origin." },
   { slug: "newly-listed", name: "Newly Listed", hue: "champagne", group: "curated",
     tagline: "Fresh from the vault",
-    image: "/collections/newly-listed.jpg",
     description: "The most recent additions — stones newly certified, photographed and released to the collection." },
 
-  { slug: "blue-sapphires", name: "Blue Sapphires", hue: "blue", group: "sapphire", stock: 6,
+  { slug: "blue-sapphires", name: "Blue Sapphires", hue: "blue", group: "sapphire",
     tagline: "The classical blue",
-    image: "/collections/blue-sapphires.jpg",
     description: "From the velvety cornflower of Ceylon to the deep royal blues of Madagascar — the colour that made sapphire a byword for rarity." },
-  { slug: "yellow-sapphires", name: "Yellow Sapphires", hue: "yellow", group: "sapphire", stock: 4,
-    tagline: "Sunlight, held still",
-    image: "/collections/yellow-sapphires.jpg",
-    description: "Canary through golden honey. Prized both as a jewel and, in Vedic tradition, as the stone of Jupiter." },
-  { slug: "pink-sapphires", name: "Pink Sapphires", hue: "pink", group: "sapphire", stock: 4,
+  { slug: "pink-sapphires", name: "Pink Sapphires", hue: "pink", group: "sapphire",
     tagline: "Between rose and ruby",
-    image: "/collections/pink-sapphires.jpg",
     description: "Delicate blush to vivid hot pink — corundum in its most romantic register." },
-  { slug: "white-sapphires", name: "White Sapphires", hue: "white", group: "sapphire", stock: 6,
+  { slug: "white-sapphires", name: "White Sapphires", hue: "white", group: "sapphire",
     tagline: "Clarity without colour",
-    image: "/collections/white-sapphires.jpg",
     description: "Bright, brilliant and entirely colourless — an enduring natural alternative to the diamond." },
 
-  // Blank on the stock sheet; shown as available on request.
-  { slug: "aquamarine", name: "Aquamarine", hue: "aquamarine", group: "gemstone", stock: 0,
-    tagline: "The colour of still water",
-    image: "/collections/aquamarine.jpg",
-    description: "Clean, glacial blue-green beryl, cut to maximise the stone's characteristic clarity." },
-  { slug: "green-zircon", name: "Green Zircon", hue: "zircon", group: "gemstone", stock: 10,
+  { slug: "green-zircon", name: "Green Zircon", hue: "zircon", group: "gemstone",
     tagline: "Fire without the diamond",
-    image: "/collections/green-zircon.jpg",
     description: "A natural gem, not to be confused with synthetic cubic zirconia. Zircon's high dispersion gives it a fire close to diamond's, and green is among its rarer colours." },
 ];
+
+export const collections: Collection[] = authored
+  .map((c) => {
+    const stones = stonesIn(c.slug);
+    return {
+      ...c,
+      image: (stones.find((p) => p.slug === covers[c.slug]) ?? stones.find((p) => p.images?.length))?.images?.[0],
+      ...(c.group === "curated" ? {} : { stock: stones.length }),
+    };
+  })
+  // A collection with no photographed stones has nothing to show.
+  .filter((c) => c.image);
 
 export const collectionsBySlug = new Map(collections.map((c) => [c.slug, c]));
 

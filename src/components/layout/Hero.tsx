@@ -1,6 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { gemPhoto } from "@/lib/gem-photos";
+
+const heroStones = [
+  gemPhoto("blue-sapphire-2-23ct"),
+  gemPhoto("pink-sapphire-1-32ct"),
+  gemPhoto("white-sapphire-1-14ct-no-1"),
+  gemPhoto("green-zircon-5-59ct"),
+];
 
 /**
  * The hero reproduces the brand deck's title lockup: a gold copperplate word
@@ -31,18 +39,25 @@ export function Hero() {
           className="absolute inset-0 bg-gradient-to-r from-rose-100 via-rose-50 to-rose-100"
         />
 
-        {/* 2. THE IMAGE PANEL — spans the lockup and the copy alike, so the
-              photograph has no edge to seam against and runs down to the
-              divider. Swap the file; nothing above this layer needs touching. */}
-        <div aria-hidden className="absolute inset-0">
-          <Image
-            src="/hero-diamonds.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+        {/* 2. THE IMAGE PANEL — a row of stones from the catalogue on the
+              right. The photographs are shot on white, so `mix-blend-multiply`
+              drops the white out and the stones sit directly on the rose. */}
+        <div
+          aria-hidden
+          className="absolute inset-y-0 right-0 hidden w-[58%] items-center justify-end gap-2 pr-[4vw] md:flex"
+        >
+          {heroStones.map((src, index) => (
+            <div key={src} className="relative aspect-square h-[78%] max-h-72">
+              <Image
+                src={src}
+                alt=""
+                fill
+                priority={index === 0}
+                sizes="(max-width: 1024px) 15vw, 18rem"
+                className="object-contain mix-blend-multiply"
+              />
+            </div>
+          ))}
         </div>
 
         {/* ---- Banner: the lockup, over the panel ------------------------ */}

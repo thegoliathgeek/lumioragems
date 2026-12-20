@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { gemPhoto } from "@/lib/gem-photos";
 
 export const metadata = pageMetadata({
   title: "The Lumiora Bespoke Experience",
@@ -70,7 +71,7 @@ export default function CustomPage() {
             <Reveal>
               <div className="relative aspect-4/3 overflow-hidden rounded-(--radius-image) bg-rose-100">
                 <Image
-                  src="/studio/start-with-a-stone.jpg"
+                  src={gemPhoto("white-sapphire-1-14ct-no-2")}
                   alt="A loose natural gemstone examined under a loupe"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -113,7 +114,7 @@ export default function CustomPage() {
             <Reveal className="lg:order-2">
               <div className="relative aspect-4/3 overflow-hidden rounded-(--radius-image) bg-rose-100">
                 <Image
-                  src="/studio/bespoke-panel.jpg"
+                  src={gemPhoto("blue-sapphire-2-23ct", 3)}
                   alt="A pear-cut sapphire set in rose gold, from a past commission"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

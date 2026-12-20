@@ -9,12 +9,12 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { CollectionImage } from "@/components/gem/CollectionImage";
 import { getFeaturedProducts } from "@/lib/api/products";
 import { sapphireCollections, gemstoneCollections } from "@/data/collections";
-import { journalPosts } from "@/data/journal";
 import { certifyingLab, sampleCertificates } from "@/data/certificates";
 import { homeJournalPosts } from "@/data/journal";
 import { galleryPieces } from "@/data/gallery";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { site } from "@/data/site";
+import { gemPhoto } from "@/lib/gem-photos";
 
 export const metadata = pageMetadata({
   title: `${site.name} — ${site.tagline}`,
@@ -52,7 +52,7 @@ export default async function HomePage() {
           <div className="grid overflow-hidden border border-rose-200 bg-ivory-50 lg:grid-cols-[1fr_1.1fr]">
             <div className="relative aspect-4/3 bg-rose-100 lg:aspect-auto">
               <Image
-                src="/gems/ceylon-cornflower-blue-3-42ct.jpg"
+                src={gemPhoto("blue-sapphire-0-86ct")}
                 alt="A natural Ceylon sapphire photographed in natural light"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -140,7 +140,7 @@ export default async function HomePage() {
             <Reveal delay={120}>
               <div className="relative aspect-4/5 overflow-hidden rounded-(--radius-image) bg-rose-100">
                 <Image
-                  src="/studio/bespoke-panel.jpg"
+                  src={gemPhoto("blue-sapphire-2-23ct", 3)}
                   alt="A pear-cut sapphire set in rose gold, created around the client's chosen stone"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -171,7 +171,7 @@ export default async function HomePage() {
             <Reveal>
               <div className="relative aspect-4/3 overflow-hidden rounded-(--radius-image) bg-rose-200">
                 <Image
-                  src="/studio/workshop-bench.jpg"
+                  src={gemPhoto("green-zircon-3-37ct")}
                   alt="Natural gemstones hand-selected at the bench"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -357,7 +357,7 @@ export default async function HomePage() {
             <Reveal>
               <div className="relative aspect-4/5 overflow-hidden rounded-(--radius-image) bg-rose-100">
                 <Image
-                  src="/studio/start-with-an-heirloom.jpg"
+                  src={gemPhoto("blue-sapphire-pair-0-60ctw")}
                   alt="A ring worn on the hand at the workbench, from a past commission"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

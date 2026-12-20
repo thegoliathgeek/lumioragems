@@ -11,7 +11,7 @@ const csp = [
   "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
-  "img-src 'self' data: blob: https:",
+  "img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com",
   "connect-src 'self' https://www.google-analytics.com",
   "frame-src 'self' https://www.youtube-nocookie.com",
   "object-src 'none'",
@@ -41,10 +41,7 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      { protocol: "https", hostname: "images.lumioragems.com" },
-      { protocol: "https", hostname: "res.cloudinary.com" },
-    ],
+    // No remote images: every photograph is served from public/gems/.
   },
 
   async headers() {

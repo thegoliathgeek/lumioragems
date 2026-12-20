@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { gemPhoto } from "@/lib/gem-photos";
 
 export const metadata = pageMetadata({
   title: "The Lumiora Story",
@@ -18,7 +19,7 @@ const chapters = [
     eyebrow: "Chapter one",
     script: "Raised",
     title: "Among Gems",
-    image: "/studio/workshop-bench.jpg",
+    image: gemPhoto("green-zircon-3-37ct"),
     alt: "Natural gemstones being sorted at the bench",
     body: [
       "Long before Lumiora had a name, gemstones were already part of everyday life.",
@@ -31,7 +32,7 @@ const chapters = [
     eyebrow: "Chapter two",
     script: "From Sri Lanka",
     title: "to Melbourne",
-    image: "/studio/start-with-a-stone.jpg",
+    image: gemPhoto("white-sapphire-1-14ct-no-2"),
     alt: "A natural sapphire examined under a loupe",
     body: [
       "Lumiora was created to carry this heritage into a new chapter—connecting the remarkable natural gemstones of Sri Lanka with Melbourne and beyond.",

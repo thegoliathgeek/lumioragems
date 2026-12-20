@@ -1,4 +1,5 @@
 import type { JournalPost, VideoItem } from "@/types";
+import { gemPhoto } from "@/lib/gem-photos";
 
 const author = "Lumiora";
 
@@ -8,7 +9,7 @@ export const journalPosts: JournalPost[] = [
     slug: "choosing-a-sapphire",
     title: "Choosing a Sapphire",
     subtitle: "Finding the one that speaks to you.",
-    image: "/gems/ceylon-cornflower-blue-3-42ct.jpg",
+    image: gemPhoto("blue-sapphire-0-86ct"),
     excerpt:
       "Choosing a sapphire is a deeply personal experience. Unlike selecting a stone simply by size or price, the beauty of a natural sapphire lies in the combination of characteristics that makes each one individual.",
     category: "Journal", author, publishedAt: "2026-09-10", readingMinutes: 3,
@@ -25,7 +26,7 @@ export const journalPosts: JournalPost[] = [
     slug: "a-world-of-colour",
     title: "A World of Colour",
     subtitle: "Beyond the classic blue.",
-    image: "/collections/all-sapphires.jpg",
+    image: gemPhoto("blue-sapphire-0-75ct"),
     excerpt:
       "Mention sapphire and the first image that often comes to mind is an extraordinary blue gemstone. Yet nature created sapphires in a far greater palette.",
     category: "Journal", author, publishedAt: "2026-09-03", readingMinutes: 3,
@@ -43,7 +44,7 @@ export const journalPosts: JournalPost[] = [
     slug: "from-earth-to-gem",
     title: "From Earth to Gem",
     subtitle: "A journey millions of years in the making.",
-    image: "/studio/start-with-a-stone.jpg",
+    image: gemPhoto("white-sapphire-1-14ct-no-2"),
     excerpt:
       "Long before a sapphire becomes part of a treasured piece of jewellery, its story begins deep within the earth.",
     category: "Journal", author, publishedAt: "2026-08-27", readingMinutes: 3,
@@ -62,7 +63,7 @@ export const journalPosts: JournalPost[] = [
     slug: "heated-or-unheated",
     title: "Heated or Unheated?",
     subtitle: "Understanding your sapphire.",
-    image: "/studio/start-with-an-idea.jpg",
+    image: gemPhoto("pink-sapphire-1-32ct", 2),
     excerpt:
       "When exploring natural sapphires, you may encounter two terms frequently: heated and unheated. But what do they actually mean?",
     category: "Journal", author, publishedAt: "2026-08-20", readingMinutes: 3,
@@ -81,7 +82,7 @@ export const journalPosts: JournalPost[] = [
     slug: "create-with-lumiora",
     title: "Create with Lumiora",
     subtitle: "Your stone. Your vision. Your story.",
-    image: "/studio/bespoke-panel.jpg",
+    image: gemPhoto("blue-sapphire-2-23ct", 3),
     excerpt:
       "There is something extraordinary about creating a piece of jewellery that begins with a gemstone chosen by you.",
     category: "Journal", author, publishedAt: "2026-08-13", readingMinutes: 3,
@@ -101,7 +102,7 @@ export const journalPosts: JournalPost[] = [
     slug: "the-care-guide",
     title: "The Care Guide",
     subtitle: "Gemstone care & maintenance.",
-    image: "/studio/workshop-bench.jpg",
+    image: gemPhoto("green-zircon-3-37ct"),
     excerpt:
       "Your Lumiora gemstone is a natural treasure formed over millions of years. With the right care, it can maintain its beauty, brilliance, and value for generations.",
     category: "Journal", author, publishedAt: "2026-08-06", readingMinutes: 5,
@@ -147,7 +148,7 @@ export const journalPosts: JournalPost[] = [
     slug: "the-ceylon-sapphire",
     title: "The Ceylon Sapphire",
     subtitle: "Born from an island of gems.",
-    image: "/collections/blue-sapphires.jpg",
+    image: gemPhoto("deep-blue-sapphire-1-14ct"),
     excerpt:
       "For centuries, Sri Lanka has been celebrated as one of the world's most remarkable sources of natural sapphires. Historically known as Ceylon, the island is renowned for producing sapphires admired for their beautiful colour, brilliance and exceptional variety.",
     category: "Journal", author, publishedAt: "2026-07-30", readingMinutes: 2,
