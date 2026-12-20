@@ -9,6 +9,7 @@ import { CollectionImage } from "@/components/gem/CollectionImage";
 import { getFeaturedProducts } from "@/lib/api/products";
 import { sapphireCollections, gemstoneCollections } from "@/data/collections";
 import { journalPosts } from "@/data/journal";
+import { certifyingLab, sampleCertificates } from "@/data/certificates";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { formatDate } from "@/lib/utils";
 import { site } from "@/data/site";
@@ -38,7 +39,7 @@ export default async function HomePage() {
             eyebrow="Shop by colour"
             script="A spectrum,"
             title="ethically drawn"
-            intro="From the deep of a Ceylon blue to the first blush of a pink tourmaline — explore by the shade that speaks to you."
+            intro="From the deep of a Ceylon blue to the first blush of a pink sapphire — explore by the shade that speaks to you."
           />
 
           <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3">
@@ -88,6 +89,49 @@ export default async function HomePage() {
             >
               See everything newly listed
             </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* ---------- Certification ---------- */}
+      <section className="py-(--spacing-section)">
+        <Container>
+          <SectionHeading
+            eyebrow="Certification"
+            script="Independently"
+            title="verified"
+            intro={`Our stones are tested by the ${certifyingLab.name} (${certifyingLab.short}). Every report states the stone's identity, weight, measurements and any treatment found — a few sample reports are shown below.`}
+          />
+
+          <div className="mt-16 grid gap-x-8 gap-y-12 md:grid-cols-3">
+            {sampleCertificates.map((cert, index) => (
+              <Reveal key={cert.reportNo} delay={index * 90}>
+                <a
+                  href={cert.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                  aria-label={`Open ${cert.lab} ${cert.title} ${cert.reportNo} at full size`}
+                >
+                  <div className="relative aspect-4/3 overflow-hidden rounded-(--radius-image) bg-rose-100">
+                    <Image
+                      src={cert.image}
+                      alt={`${cert.lab} ${cert.title} ${cert.reportNo}: ${cert.summary}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-contain transition-transform duration-[1100ms] ease-[var(--ease-luxe)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <p className="eyebrow mt-5 text-ink-400">
+                    {cert.lab} · No. {cert.reportNo}
+                  </p>
+                  <h3 className="mt-2 text-lg transition-colors duration-500 group-hover:text-gold-600">
+                    {cert.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-500">{cert.summary}</p>
+                </a>
+              </Reveal>
+            ))}
           </div>
         </Container>
       </section>

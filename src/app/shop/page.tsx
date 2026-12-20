@@ -10,7 +10,7 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo/metadata";
 export const metadata = pageMetadata({
   title: "Shop Gems",
   description:
-    "Browse every Lumiora collection — natural sapphires by colour, tourmaline, spinel, garnet, zircon, amethyst, citrine and aquamarine. All certified, all treatments disclosed.",
+    "Browse every Lumiora collection — natural sapphires by colour, green zircon and aquamarine. All certified, all treatments disclosed.",
   path: "/shop",
 });
 
